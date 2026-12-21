@@ -22,12 +22,12 @@ jobs:
       uses: step-security/harden-runner@4d991eb9b905ef189e4c376166672c3f2f230481 # v2.11.0
       with:
         egress-policy: audit
+    # Authenticates through the workflow's OIDC token; no stored key.
     - name: generate cultivator token
-      uses: actions/create-github-app-token@bcd2ba49218906704ab6c1aa796996da409d3eb1 # v3.2.0
+      uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
       id: generate-token
       with:
-        app-id: "${{ secrets.EDERA_CULTIVATION_APP_ID }}"
-        private-key: "${{ secrets.EDERA_CULTIVATION_APP_PRIVATE_KEY }}"
+        client-id: "${{ vars.EDERA_CULTIVATION_APP_CLIENT_ID }}"
         # Scope to what release-plz needs: push the release branch and create
         # tags/releases (contents), open/update the release PR (pull-requests).
         permission-contents: write
